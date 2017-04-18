@@ -1,0 +1,57 @@
+## Basic Usage Snippet
+
+### Launch Matisse
+```java
+Matisse.from(MainActivity.this)
+        .choose(MimeType.of(MimeType.JPEG, MimeType.PNG, MimeType.GIF))
+        .countable(true)
+        .maxSelectable(9)
+        .gridExpectedSize(getResources().getDimensionPixelSize(R.dimen.grid_expected_size))
+        .restrictOrientation(ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED)
+        .thumbnailScale(0.85f)
+        .imageEngine(new GlideEngine())
+        .forResult(REQUEST_CODE_CHOOSE);
+```
+
+### Receive Result
+In `onActivityResult()` callback of the starting `Activity` or `Fragment`:
+
+```java
+List<Uri> mSelected;
+
+@Override
+protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+    super.onActivityResult(requestCode, resultCode, data);
+    if (requestCode == REQUEST_CODE_CHOOSE && resultCode == RESULT_OK) {
+        mSelected = Matisse.obtainResult(data);
+        Log.d("Matisse", "mSelected: " + mSelected);
+    }
+}
+```
+
+## Mime Type
+Matisse supports three  mime types currently:
+- image/jpeg
+- image/png
+- image/gif
+
+## Launch Entry
+You can launch Matisse from Activity or Fragment. Meanwhile you should receive results in the corresponding `onActivityResult()` callback.
+
+## Count
+
+### Default
+There will be a check mark in the right top corner of the thumbnail and you can't only select one image.
+
+### Auto-increased number
+Use `countable(true)` to show an auto-increased number check mark from 1. It's like the Dracula Style screenshot in README.
+
+### Max selectable
+Use `maxSelectable(int maxSelectable)` to limit maximum selectable number.
+
+## Orientation
+Use `restrictOrientation(@ScreenOrientation int orientation)` to set the desired orientation of image selecting and previewing Activity.
+
+## Grid Spec
+If you want a fixed span count, use `spanCount(int spanCount)`. The span count will stay the same when orientation changes.  
+If you expect a grid size which will be flexible fitting different screens, use `spanCount(int spanCount)`. This value won't necessarily be applied cause the photo grid should fill the view container. The measured photo grid's size will be as close to this value as possible.
