@@ -55,3 +55,6 @@ Use `restrictOrientation(@ScreenOrientation int orientation)` to set the desired
 ## Grid Spec
 If you want a fixed span count, use `spanCount(int spanCount)`. The span count will stay the same when orientation changes.  
 If you expect a grid size which will be flexible fitting different screens, use `spanCount(int spanCount)`. This value won't necessarily be applied cause the photo grid should fill the view container. The measured photo grid's size will be as close to this value as possible.
+
+## Thumbnail Scale
+Use `thumbnailScale(float scale)` to set thumbnail bitmap's scale compared to the view's size. It should be a float value in (0.0, 1.0].
