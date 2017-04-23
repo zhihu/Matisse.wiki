@@ -1,5 +1,6 @@
 ## V0.5
-- [ ] Support video selecting (Under development internally)
+- [x] Support video selecting
   - [x] Video selecting
-  - [ ] Video preview
+  - [x] Video preview
 - [ ] Support more mime types (Under development internally)
+- [ ] Compatibility of image capturing feature
