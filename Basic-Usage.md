@@ -30,10 +30,26 @@ protected void onActivityResult(int requestCode, int resultCode, Intent data) {
 ```
 
 ## Mime Type
-Matisse supports three  mime types currently:
-- image/jpeg
-- image/png
-- image/gif
+Matisse supports the following mime types:
+
+Mime type | File extensions | Media type
+----------|-----------------|-----------
+image/jpeg | jpg, jpeg | image
+image/png | png | image
+image/gif | gif | image
+image/x-ms-bmp | bmp | image
+image/webp | webp | image
+video/mpeg | mpeg, mpg | video
+video/mp4 | mp4, m4v | video
+video/quicktime | mov | video
+video/3gpp | 3gp, 3gpp | video
+video/3gpp2 | 3g2, 3gpp2 | video
+video/x-matroska | mkv | video
+video/webm | webm | video
+video/mp2ts | ts | video
+video/avi | avi | video
+
+Notice: All images and videos will be showing in Matisse, but you can't limit the selectable mime types through `MimeType.of**()`.
 
 ## Launch Entry
 You can launch Matisse from Activity or Fragment. Meanwhile you should receive results in the corresponding `onActivityResult()` callback.
