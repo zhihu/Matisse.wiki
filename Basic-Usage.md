@@ -49,7 +49,15 @@ video/webm | webm | video
 video/mp2ts | ts | video
 video/avi | avi | video
 
-Notice: All images and videos will be showing in Matisse, but you can't limit the selectable mime types through `MimeType.of**()`.
+All images and videos will be shown in Matisse by default, you can't limit the selectable mime types by:
+- `MimeType.ofAll()`
+- `MimeType.of(MimeType type, MimeType... rest)`
+- `MimeType.ofImage()`
+- `MimeType.ofVideo()`
+
+You can request Matisse to show only one media type if
+- invoke `showSingleMediaType(true)` when launching Matisse
+- Choosing only images or videos
 
 ## Launch Entry
 You can launch Matisse from Activity or Fragment. Meanwhile you should receive results in the corresponding `onActivityResult()` callback.
