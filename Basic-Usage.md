@@ -3,7 +3,7 @@
 ### Launch Matisse
 ```java
 Matisse.from(MainActivity.this)
-        .choose(MimeType.of(MimeType.JPEG, MimeType.PNG, MimeType.GIF))
+        .choose(MimeType.ofAll(), false)
         .countable(true)
         .maxSelectable(9)
         .gridExpectedSize(getResources().getDimensionPixelSize(R.dimen.grid_expected_size))
@@ -17,14 +17,12 @@ Matisse.from(MainActivity.this)
 In `onActivityResult()` callback of the starting `Activity` or `Fragment`:
 
 ```java
-List<Uri> mSelected;
-
 @Override
 protected void onActivityResult(int requestCode, int resultCode, Intent data) {
     super.onActivityResult(requestCode, resultCode, data);
     if (requestCode == REQUEST_CODE_CHOOSE && resultCode == RESULT_OK) {
-        mSelected = Matisse.obtainResult(data);
-        Log.d("Matisse", "mSelected: " + mSelected);
+        Log.d("Matisse", "Uris: " + Matisse.obtainResult(data));
+        Log.d("Matisse", "Paths: " + Matisse.obtainPathResult(data));
     }
 }
 ```
