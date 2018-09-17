@@ -86,5 +86,8 @@ Use `thumbnailScale(float scale)` to set thumbnail bitmap's scale compared to th
 - Use `originalEnable(boolean enable)` to set whether to use select original photo feature .If true you can see a check-original checkbox at bottomToolbar.
 - Use `maxOriginalSize(int size)` to set maximum original size ,the unit is MB 
 
+## Custom sub directory when take photo use camera
+Use `CaptureStrategy(boolean isPublic, String authority, String directory)` can custom a sub directory for capture feature
+
 ## Hide Toolbar when tap the photo in preview mode
 Use `autoHideToolbarOnSingleTap(boolean enable)` to enable this feature 
