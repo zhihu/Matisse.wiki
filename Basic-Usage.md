@@ -23,6 +23,7 @@ protected void onActivityResult(int requestCode, int resultCode, Intent data) {
     if (requestCode == REQUEST_CODE_CHOOSE && resultCode == RESULT_OK) {
         Log.d("Matisse", "Uris: " + Matisse.obtainResult(data));
         Log.d("Matisse", "Paths: " + Matisse.obtainPathResult(data));
+        Log.e("Matisse", "Use the selected photos with original: "+String.valueOf(Matisse.obtainOriginalState(data)));
     }
 }
 ```
@@ -80,3 +81,10 @@ If you expect a grid size which will be flexible fitting different screens, use 
 
 ## Thumbnail Scale
 Use `thumbnailScale(float scale)` to set thumbnail bitmap's scale compared to the view's size. It should be a float value in (0.0, 1.0].
+
+## Select Original Photo 
+- Use `originalEnable(boolean enable)` to set whether to use select original photo feature .If true you can see a check-original checkbox at bottomToolbar.
+- Use `maxOriginalSize(int size)` to set maximum original size ,the unit is MB 
+
+## Hide Toolbar when tap the photo in preview mode
+Use `autoHideToolbarOnSingleTap(boolean enable)` to enable this feature 
